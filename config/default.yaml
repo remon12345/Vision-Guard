@@ -1,0 +1,23 @@
+# Webcam demo with local snapshots only. Copy and edit for your own setup.
+person_weights: models/best.pt
+ppe_weights: models/best.pt      # the project used one model for both stages
+
+identification_mode: static      # static | scan
+default_worker_id: 1
+
+# Secrets come from environment variables. Empty values disable the backend.
+api_url: ${VG_API_URL}
+api_token: ${VG_API_TOKEN}
+save_dir: violations
+
+person_conf: 0.50
+ppe_conf: 0.45
+frame_skip: 2
+temporal_threshold: 8            # processed frames
+sustained_seconds: 5
+cooldown_seconds: 5
+
+cameras:
+  - id: 1
+    name: Webcam
+    source: "0"

@@ -1,0 +1,10 @@
+# Versions taken from the training logs: Python 3.10, Ultralytics 8.4.10,
+# PyTorch 2.7.1 (CUDA 11.8). See the README for the GPU install command.
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.10
+opencv-python>=4.8,<5
+numpy
+requests
+PyYAML
+lap>=0.5.12        # required by the Ultralytics tracker
