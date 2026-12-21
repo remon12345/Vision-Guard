@@ -1,4 +1,4 @@
-"""Train YOLOv8m with the settings recorded in notebooks/01_model_training.ipynb."""
+"""Train YOLOv8m using the documented CUDA training settings."""
 
 import argparse
 
