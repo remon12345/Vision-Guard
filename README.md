@@ -108,7 +108,7 @@ pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
-CPU-only works but is slow. Then place the trained weights at `models/best.pt`
+An NVIDIA CUDA-capable GPU is required. Inference and training explicitly use CUDA device 0; CPU fallback is disabled. Then place the trained weights at `models/best.pt`
 (see [models/README.md](models/README.md)).
 
 ## Configuration
@@ -134,8 +134,7 @@ person until a scanned ID has been assigned to that track. The default
 `identification_mode: static` does not require a scanner and uses
 `default_worker_id` for reported violations.
 
-This is scanner-based check-in, not face recognition or camera-based badge
-reading. The scanner input is not matched to a person by image position; with
+This optional input is a keyboard-emulating scanner, not computer vision. The project does not detect worker IDs or badges from camera frames and does not perform face recognition. The scanner input is not matched to a person by image position; with
 multiple people entering together, FIFO assignment can associate an ID with
 the wrong track. Use test or anonymized worker IDs in public demonstrations and
 avoid publishing real worker identifiers or personal information.
