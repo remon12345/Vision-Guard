@@ -20,7 +20,11 @@ def load_models(settings):
     Each camera needs its own pair: Ultralytics keeps tracker state inside the
     model object, so sharing it would mix track IDs between cameras.
     """
+    import torch
     from ultralytics import YOLO
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("Vision Guard requires an NVIDIA CUDA GPU; CPU fallback is disabled")
 
     for path in (settings.person_weights, settings.ppe_weights):
         if not Path(path).is_file():
@@ -76,7 +80,8 @@ class CameraPipeline:
             scale_x, scale_y = width / crop.shape[1], height / crop.shape[0]
 
         result = self.ppe_model(
-            crop, conf=settings.ppe_conf, imgsz=settings.ppe_imgsz, verbose=False)[0]
+            crop, conf=settings.ppe_conf, imgsz=settings.ppe_imgsz,
+            device=0, verbose=False)[0]
 
         violations, worn = [], []
         for detection in (result.boxes if result.boxes is not None else []):
@@ -104,7 +109,7 @@ class CameraPipeline:
         results = self.person_model.track(
             frame, persist=True, classes=[self.person_class],
             conf=self.settings.person_conf, imgsz=self.settings.person_imgsz,
-            verbose=False)[0]
+            device=0, verbose=False)[0]
 
         if results.boxes is None or len(results.boxes) == 0:
             drawing.text(display, f"No persons | {now:%H:%M:%S}",
