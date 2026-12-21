@@ -6,7 +6,7 @@
 |---|---|
 | Starting model | `yolov8m.pt` |
 | Classes | Hardhat, Mask, NO-Hardhat, NO-Mask, NO-Safety Vest, Person, Safety Vest |
-| Training example | 100 epochs, `imgsz=640`, `batch=8` (original experiment) |
+| Training run | 120 epochs, `imgsz=640`, `batch=8` |
 | Weights | Not included; the default package uses the same checkpoint for both stages |
 
 The package uses one weights file for person tracking and PPE detection. The actual checkpoint and dataset are not included.
