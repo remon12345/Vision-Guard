@@ -1,7 +1,5 @@
-# Versions taken from the training logs: Python 3.10, Ultralytics 8.4.10,
-# PyTorch 2.7.1 (CUDA 11.8). See the README for the GPU install command.
-torch==2.7.1
-torchvision==0.22.1
+# Install PyTorch separately using the CUDA-specific command in README.md.
+# This avoids replacing the CUDA-enabled wheel with a different build.
 ultralytics==8.4.10
 opencv-python>=4.8,<5
 numpy
