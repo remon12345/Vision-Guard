@@ -44,6 +44,21 @@ A person can have several violations at once; each produces its own API record.
 `Hardhat`, `Mask` and `Safety Vest` are only drawn as green "OK" boxes and are
 not used for decisions.
 
+## Demo gallery
+
+The following images show sample PPE-detection outputs and example violation
+evidence snapshots from the project. They are illustrative demonstrations,
+not a substitute for evaluation on a representative held-out dataset.
+
+| Example | Preview |
+|---|---|
+| PPE input example | ![PPE input example](assets/images/source-example.jpg) |
+| PPE example 2 | ![PPE example 2](assets/images/ppe-example-2.jpg) |
+| Detection output 1 | ![Detection output 1](assets/images/detection-example-1.jpg) |
+| Detection output 2 | ![Detection output 2](assets/images/detection-example-2.jpg) |
+| Violation evidence 1 | ![Violation evidence 1](assets/images/violation-evidence-1.jpg) |
+| Violation evidence 2 | ![Violation evidence 2](assets/images/violation-evidence-2.jpg) |
+
 ## Architecture
 
 ```mermaid
